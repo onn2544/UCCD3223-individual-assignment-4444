@@ -10,7 +10,8 @@ import androidx.recyclerview.widget.RecyclerView
 class PasswordAdapter(
     private val items: List<PasswordEntry>,
     private val onToggleDetails: (Int) -> Unit,
-    private val onCopyPassword: (Int) -> Unit
+    private val onCopyPassword: (Int) -> Unit,
+    private val onEditPassword: (Int) -> Unit
 ) : RecyclerView.Adapter<PasswordAdapter.ViewHolder>() {
 
     inner class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
@@ -19,6 +20,7 @@ class PasswordAdapter(
         val tvPassword: TextView = view.findViewById(R.id.tvPassword)
         val btnShowHide: Button = view.findViewById(R.id.btnShowHide)
         val btnCopy: Button = view.findViewById(R.id.btnCopy)
+        val btnEdit: Button = view.findViewById(R.id.btnEdit)
         val tvExtraPin: TextView = view.findViewById(R.id.tvExtraPin)
         val tvQuestion: TextView = view.findViewById(R.id.tvQuestion)
         val tvAnswer: TextView = view.findViewById(R.id.tvAnswer)
@@ -41,7 +43,7 @@ class PasswordAdapter(
             if (item.showDetails) "Password: ${item.password}" else "Password: ********"
 
         if (item.showDetails) {
-            // Extra PIN
+            // Optional fields
             if (!item.extraPin.isNullOrEmpty()) {
                 holder.tvExtraPin.visibility = View.VISIBLE
                 holder.tvExtraPin.text = "Extra PIN: ${item.extraPin}"
@@ -49,7 +51,6 @@ class PasswordAdapter(
                 holder.tvExtraPin.visibility = View.GONE
             }
 
-            // Question
             if (!item.question.isNullOrEmpty()) {
                 holder.tvQuestion.visibility = View.VISIBLE
                 holder.tvQuestion.text = "Question: ${item.question}"
@@ -57,7 +58,6 @@ class PasswordAdapter(
                 holder.tvQuestion.visibility = View.GONE
             }
 
-            // Answer
             if (!item.answer.isNullOrEmpty()) {
                 holder.tvAnswer.visibility = View.VISIBLE
                 holder.tvAnswer.text = "Answer: ${item.answer}"
@@ -66,11 +66,14 @@ class PasswordAdapter(
             }
 
             holder.btnShowHide.text = "Hide"
+            holder.btnCopy.visibility = View.VISIBLE   // show Copy only when revealed
         } else {
             holder.tvExtraPin.visibility = View.GONE
             holder.tvQuestion.visibility = View.GONE
             holder.tvAnswer.visibility = View.GONE
+
             holder.btnShowHide.text = "Show"
+            holder.btnCopy.visibility = View.GONE      // hide Copy when masked
         }
 
         holder.btnShowHide.setOnClickListener {
@@ -79,6 +82,10 @@ class PasswordAdapter(
 
         holder.btnCopy.setOnClickListener {
             onCopyPassword(holder.adapterPosition)
+        }
+
+        holder.btnEdit.setOnClickListener {
+            onEditPassword(holder.adapterPosition)
         }
     }
 }

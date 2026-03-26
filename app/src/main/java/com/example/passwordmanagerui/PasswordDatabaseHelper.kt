@@ -70,6 +70,11 @@ class PasswordDatabaseHelper(context: Context) :
         db.update("passwords", values, "id = ?", arrayOf(id.toString()))
     }
 
+    fun deletePassword(id: Long) {
+        val db = writableDatabase
+        db.delete("passwords", "id = ?", arrayOf(id.toString()))
+    }
+
     fun getAllPasswords(): List<PasswordEntry> {
         val db = readableDatabase
         val list = mutableListOf<PasswordEntry>()
